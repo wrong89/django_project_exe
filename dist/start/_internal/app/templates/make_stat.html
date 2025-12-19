@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Document</title>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <div class="header__logo">
+                <a href="{% url 'index' %}">Мастерская обуви</a>
+            </div>
+             {% if user.is_authenticated %}
+            <nav class="menu">
+                {% if not user.is_superuser %}
+                <a href="{% url 'make_stat' %}">Создать заказ</a>
+                {% endif %}
+                {% comment %} <a href="{% url 'reviews_list' %}">Отзывы</a> {% endcomment %}
+                <a href="{% url 'logout' %}">Выход</a>
+            </nav>
+            {% else %}
+            <nav class="menu">
+                <a href="{% url 'login' %}">Вход</a>
+                <a href="{% url 'register' %}">Регистрация</a>
+                {% comment %} <a href="{% url 'reviews_list' %}">Отзывы</a> {% endcomment %}
+            </nav>
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="form-container">
+            <div class="form-card">
+                <h1>Создать заказ</h1>
+
+                <form action="" class="application-form" method="post">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="id_course">Услуга:</label>
+                        {{ form.product }}
+                        {% if form.course.errors %}
+                        <div class="error">{{ form.course.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_payment_method">Способ оплаты:</label>
+                        {{ form.payment_method }}
+                        {% if form.payment_method.errors %}
+                        <div class="error">{{ form.payment_method.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_desired_start_date">Желаемая дата начала работы:</label>
+                        {{ form.desired_start_date }}
+                        {% if form.desired_start_date.errors %}
+                        <div class="error">{{ form.desired_start_date.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="submit-btn">Создать заказ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,236 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Отзывы о услугах</title>
+</head>
+<style>
+    /* Стили для отзывов */
+    .review-form .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .rating-stars {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+    }
+
+    .star-label {
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+
+    .star-label:hover {
+        transform: scale(1.2);
+    }
+
+    .star-label input {
+        display: none;
+    }
+
+    .star {
+        font-size: 2rem;
+        color: #ddd;
+        transition: color 0.2s ease;
+    }
+
+    .star-label input:checked~.star,
+    .star-label:hover~.star-label .star,
+    .star-label:hover .star {
+        color: #ffc107;
+    }
+
+    .review-info {
+        background: #f8fafc;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid #667eea;
+    }
+
+    .review-info p {
+        margin: 0.3rem 0;
+        color: #4a5568;
+    }
+
+    /* Страница со списком отзывов */
+    .reviews-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .reviews-container h1 {
+        text-align: center;
+        color: #2d3748;
+        margin-bottom: 2rem;
+        font-size: 2.5rem;
+    }
+
+    .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .review-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        border-top: 4px solid #667eea;
+        transition: transform 0.3s ease;
+    }
+
+    .review-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .review-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+    }
+
+    .reviewer-info {
+        flex: 1;
+    }
+
+    .reviewer-info strong {
+        display: block;
+        color: #2d3748;
+        font-size: 1.1rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .review-course {
+        color: #667eea;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .review-rating {
+        font-size: 1.5rem;
+        color: #ffc107;
+    }
+
+    .review-comment {
+        font-style: italic;
+        color: #4a5568;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+    }
+
+    .review-date {
+        color: #a0aec0;
+        font-size: 0.9rem;
+        text-align: right;
+    }
+
+    .review-action {
+        margin-top: 1rem;
+        text-align: center;
+    }
+
+    .review-btn {
+        display: inline-block;
+        padding: 0.5rem 1.5rem;
+        background: #48bb78;
+        color: white;
+        text-decoration: none;
+        border-radius: 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .review-btn:hover {
+        background: #38a169;
+        transform: translateY(-2px);
+    }
+
+    .no-reviews {
+        text-align: center;
+        padding: 3rem;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .no-reviews p {
+        color: #718096;
+        font-size: 1.2rem;
+    }
+</style>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <div class="header__logo">
+                <a href="{% url 'index' %}">Мастерская обуви</a>
+            </div>
+              {% if user.is_authenticated %}
+            <nav class="menu">
+                {% if not user.is_superuser %}
+                <a href="{% url 'make_stat' %}">Создать заказ</a>
+                {% endif %}
+                {% comment %} <a href="{% url 'reviews_list' %}">Отзывы</a> {% endcomment %}
+                <a href="{% url 'logout' %}">Выход</a>
+            </nav>
+            {% else %}
+            <nav class="menu">
+                <a href="{% url 'login' %}">Вход</a>
+                <a href="{% url 'register' %}">Регистрация</a>
+                {% comment %} <a href="{% url 'reviews_list' %}">Отзывы</a> {% endcomment %}
+            </nav>
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="reviews-container">
+            <h1>Отзывы наших клиентов</h1>
+
+            {% if reviews %}
+            <div class="reviews-grid">
+                {% for review in reviews %}
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <strong>{{ review.statement.user.fio }}</strong>
+                            <span class="review-course">{{ review.statement.get_course_display }}</span>
+                        </div>
+                        <div class="review-rating">
+                            {{ review.get_rating_display }}
+                        </div>
+                    </div>
+
+                    <div class="review-comment">
+                        "{{ review.comment }}"
+                    </div>
+
+                    <div class="review-date">
+                        {{ review.created_at|date:"d.m.Y" }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="no-reviews">
+                <p>Пока нет отзывов. Будьте первым!</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>

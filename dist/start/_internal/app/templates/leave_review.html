@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Мастерская обуви</title>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <div class="header__logo">
+                <a href="{% url 'index' %}">Мастерская обуви</a>
+            </div>
+             {% if user.is_authenticated %}
+            <nav class="menu">
+                {% if not user.is_superuser %}
+                <a href="{% url 'make_stat' %}">Создать заказ</a>
+                {% endif %}
+                {% comment %} <a href="{% url 'reviews_list' %}">Отзывы</a> {% endcomment %}
+                <a href="{% url 'logout' %}">Выход</a>
+            </nav>
+            {% else %}
+            <nav class="menu">
+                <a href="{% url 'login' %}">Вход</a>
+                <a href="{% url 'register' %}">Регистрация</a>
+                {% comment %} <a href="{% url 'reviews_list' %}">Отзывы</a> {% endcomment %}
+            </nav>
+            {% endif %}
+        </div>
+    </header>
+
+
+</body>
+
+</html>

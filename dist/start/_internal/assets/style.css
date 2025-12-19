@@ -1,0 +1,398 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ====== Общие стили ====== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+    background-color: #0d0d0d; /* глубокий черный фон */
+    color: #f2f2f2;
+}
+
+/* ====== Шапка ====== */
+.header {
+    background-color: #111; /* черная шапка */
+    border-bottom: 2px solid #d7a436; /* горчичная линия */
+    padding: 15px 0;
+    box-shadow: 0 0 10px rgba(215, 164, 54, 0.3);
+}
+
+.header__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ====== Логотип ====== */
+.header__logo a {
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: 700;
+    color: #d7a436; /* горчичный текст */
+    transition: 0.2s;
+}
+
+.header__logo a:hover {
+    color: #f1c75e; /* светлая горчица */
+}
+
+/* ====== Меню ====== */
+.menu a {
+    color: #eee;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 17px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.menu a:hover {
+    background-color: #d7a436; /* горчичная заливка */
+    color: #111;
+}
+
+/* ====== Контент (если нужно) ====== */
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* ====== Кнопки ====== */
+button, .btn {
+    background-color: #d7a436; /* горчичный */
+    color: #111;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+button:hover, .btn:hover {
+    background-color: #f1c75e;
+}
+
+/* ====== Формы (если они есть) ====== */
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background-color: #1a1a1a;
+    border: 1px solid #444;
+    border-radius: 6px;
+    color: #eee;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #d7a436;
+    outline: none;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+/* ====== Ошибки форм ====== */
+.error {
+    display: block;
+    background-color: rgba(215, 164, 54, 0.1); /* прозрачная горчица */
+    border-left: 3px solid #d7a436;            /* яркая горчичная линия */
+    color: #f1c75e;                             /* мягкая, светлая горчица */
+    
+    padding: 8px 12px;
+    margin-top: 10px;
+    margin-bottom: 6px;
+
+    border-radius: 4px;
+    font-size: 14px;
+    animation: errorFlash 0.4s ease-out;
+}
+
+/* Немного "мигания" при появлении */
+@keyframes errorFlash {
+    from {
+        background-color: rgba(215, 164, 54, 0.3);
+    }
+    to {
+        background-color: rgba(215, 164, 54, 0.1);
+    }
+}
+
+
+/* ====== LIST TITLE ====== */
+.applications-list h2 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 25px;
+    color: #ffcc33;
+}
+
+/* ====== APPLICATION CARD ====== */
+.application-card {
+    background: #111;
+    border: 1px solid #333;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    color: #fff;
+    transition: 0.3s ease;
+}
+
+.application-card:hover {
+    border-color: #ffcc33;
+    box-shadow: 0 0 18px rgba(255, 204, 51, 0.3);
+}
+
+/* ====== HEADER ====== */
+.application-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.application-header h3 {
+    color: #ffcc33;
+    margin: 0;
+    font-size: 20px;
+}
+
+/* ====== STATUS BADGE ====== */
+.status {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #000;
+}
+
+/* Поддержка твоих статусов */
+.status-pending {
+    background: #ffcc33;
+}
+
+.status-processing {
+    background: #ffaa00;
+}
+
+.status-completed {
+    background: #00d26a;
+}
+
+/* ====== APPLICATION INFO BLOCK ====== */
+.application-info {
+    margin-bottom: 20px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.info-item strong {
+    color: #ffdd66;
+}
+
+.info-item span {
+    color: #e0e0e0;
+}
+
+/* ====== ACTIONS ====== */
+.application-actions {
+    margin-top: 15px;
+}
+
+.status-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* select */
+.status-select {
+    background: #222;
+    border: 1px solid #444;
+    padding: 8px 12px;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.status-select:hover {
+    border-color: #ffcc33;
+}
+
+/* submit button */
+.status-btn {
+    background: #ffcc33;
+    color: #000;
+    padding: 8px 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.status-btn:hover {
+    background: #ffe066;
+}
+
+
+.auth-form {
+    margin-bottom: 20px;
+}
+
+a {
+    text-decoration: none;
+    color: #d7a436;
+}
+
+
+/* ===== HERO ===== */
+.hero {
+    background: url('/static/mustard-bg.jpg') center/cover no-repeat, #000;
+    padding: 100px 20px;
+    text-align: center;
+    color: #ffcc33;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 25px;
+    color: #fff;
+}
+
+.hero-btn {
+    background: #ffcc33;
+    color: #000;
+    padding: 12px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.hero-btn:hover {
+    background: #ffe066;
+}
+
+/* ===== ABOUT ===== */
+.about {
+    padding: 60px 20px;
+    text-align: center;
+    color: #fff;
+}
+
+.about h2 {
+    color: #ffcc33;
+    margin-bottom: 15px;
+}
+
+/* ===== BENEFITS ===== */
+.benefits {
+    padding: 60px 20px;
+    text-align: center;
+    color: #fff;
+}
+
+.benefits-list {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.benefit-card {
+    background: #111;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    width: 300px;
+    transition: 0.3s;
+}
+
+.benefit-card:hover {
+    border-color: #ffcc33;
+    box-shadow: 0 0 15px rgba(255, 204, 51, 0.3);
+}
+
+/* ===== PRODUCTS ===== */
+.products {
+    padding: 60px 20px;
+    text-align: center;
+    color: #fff;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.product-card {
+    background: #111;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    border-color: #ffcc33;
+    box-shadow: 0 0 15px rgba(255, 204, 51, 0.3);
+}
+
+.product-card h3 {
+    color: #ffdd33;
+    margin-bottom: 10px;
+}
+
+/* ===== USER REQUESTS ===== */
+.user-requests {
+    padding: 60px 20px;
+    color: #fff;
+    text-align: center;
+}
+
+.request-card {
+    background: #111;
+    border: 1px solid #333;
+    padding: 20px;
+    width: 260px;
+    border-radius: 10px;
+}
+
+.no-requests {
+    color: #ccc;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+    border-top: 1px solid #333;
+}

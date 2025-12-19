@@ -1,0 +1,175 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Мастерская обуви</title>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <div class="header__logo">
+                <a href="{% url 'index' %}">Мастерская обуви</a>
+            </div>
+               {% if user.is_authenticated %}
+            <nav class="menu">
+                {% if not user.is_superuser %}
+                <a href="{% url 'make_stat' %}">Создать заказ</a>
+                {% endif %}
+                {% comment %} <a href="{% url 'reviews_list' %}">Отзывы</a> {% endcomment %}
+                <a href="{% url 'logout' %}">Выход</a>
+            </nav>
+            {% else %}
+            <nav class="menu">
+                <a href="{% url 'login' %}">Вход</a>
+                <a href="{% url 'register' %}">Регистрация</a>
+                {% comment %} <a href="{% url 'reviews_list' %}">Отзывы</a> {% endcomment %}
+            </nav>
+            {% endif %}
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Мастерская обуви</h1>
+            <p>Профессиональный ремонт и изготовление обуви.</p>
+
+            {% if user.is_authenticated %}
+            <a href="{% url 'make_stat' %}" class="hero-btn">Оформить заказ</a>
+            {% else %}
+            <a href="{% url 'register' %}" class="hero-btn">Присоединиться</a>
+            {% endif %}
+        </div>
+    </section>
+
+    <div class="container">
+    <!-- ===== ABOUT SECTION ===== -->
+    <section class="about">
+        <h2>О нашей работе</h2>
+        <p>
+            Наша мастерская специализируется на ремонте, реставрации и изготовлении обуви уже более 20 лет. Современное оборудование, качественные материалы и опытные мастера позволяют нам обеспечивать высокий уровень исполнения и долговечность изделий.
+        </p>
+    </section>
+
+    <!-- ===== BENEFITS ===== -->
+    <section class="benefits">
+        <h2>Почему выбирают нас?</h2>
+
+    <div class="benefits-list">
+        <div class="benefit-card">
+            <h3>Качественные материалы</h3>
+            <p>Мы используем только проверенные материалы и фурнитуру, обеспечивающие долговечность и комфорт обуви.</p>
+        </div>
+
+        <div class="benefit-card">
+            <h3>Современное оборудование</h3>
+            <p>В работе применяется профессиональное оборудование, позволяющее выполнять ремонт и изготовление обуви на высоком уровне.</p>
+        </div>
+
+        <div class="benefit-card">
+            <h3>Гарантия результата</h3>
+            <p>Каждое изделие проходит проверку качества, что гарантирует надёжность и аккуратность выполненных работ.</p>
+        </div>
+    </div>
+
+    </section>
+
+    <!-- ===== PRODUCTS ===== -->
+<section class="products">
+    <h2>Наши услуги</h2>
+
+    <div class="product-grid">
+        <div class="product-card">
+            <h3>Ремонт обуви</h3>
+            <p>Восстановление подошвы, замена каблуков, прошивка и устранение повреждений.</p>
+        </div>
+
+        <div class="product-card">
+            <h3>Реставрация обуви</h3>
+            <p>Обновление внешнего вида обуви: покраска, полировка и восстановление кожи.</p>
+        </div>
+
+        <div class="product-card">
+            <h3>Индивидуальное изготовление</h3>
+            <p>Пошив обуви на заказ с учётом особенностей стопы и пожеланий клиента.</p>
+        </div>
+
+        <div class="product-card">
+            <h3>Уход за обувью</h3>
+            <p>Профессиональная чистка, обработка защитными средствами и профилактика износа.</p>
+        </div>
+    </div>
+</section>
+
+
+    <!-- ===== USER REQUESTS IF AUTHENTICATED ===== -->
+    {% if user.is_authenticated and not user.is_superuser %}
+    <section class="user-requests">
+        <h2>Ваши заявки</h2>
+
+        {% if statements %}
+            <div class="requests-list">
+                {% for statement in statements %}
+                <div class="application-card">
+                    <div class="application-header">
+                        <h3>Заявка #{{ statement.unique_id }}</h3>
+                        <span class="status status-{{ statement.status }}">
+                            {{ statement.get_status_display }}
+                        </span>
+                    </div>
+
+                    <div class="application-info">
+                        <div class="info-row">
+                            <div class="info-item">
+                                <strong>Пользователь:</strong>
+                                <span>{{ statement.user.username }} ({{ statement.user.fio }})</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Email:</strong>
+                                <span>{{ statement.user.email }}</span>
+                            </div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="info-item">
+                                <strong>Заказ:</strong>
+                                <span>{{ statement.get_product_display }}</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Оплата:</strong>
+                                <span>{{ statement.get_payment_method_display }}</span>
+                            </div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="info-item">
+                                <strong>Желаемая дата:</strong>
+                                <span>{{ statement.desired_start_date }}</span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Подана:</strong>
+                                <span>{{ statement.date_request }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="no-requests">У вас пока нет заявок.</p>
+        {% endif %}
+    </section>
+    {% endif %}
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>© 2025 Мастерская обуви. Все права защищены.</p>
+    </footer>
+</body>
+
+</html>
